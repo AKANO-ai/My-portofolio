@@ -1,0 +1,249 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Sai Anja Tinkano</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg),#06101a);}
+    .container{max-width:1000px;margin:36px auto;padding:28px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+h1{margin:0;font-size:22px}
+p.lead{margin:0;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:22px}
+.card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:12px;box-shadow:0 6px 24px rgba(2,6,23,0.6);}
+
+.about h2{margin-top:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{background:var(--glass);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;background:var(--glass-2);padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.game{padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));cursor:pointer;transition:transform .18s}
+.game:hover{transform:translateY(-6px)}
+.game .title{font-weight:600}
+.badge{font-size:12px;padding:4px 8px;border-radius:8px;background:var(--glass);display:inline-block;margin-top:8px}
+
+aside .contact-row{display:flex;gap:8px;align-items:center}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;text-decoration:none;font-weight:600;cursor:pointer;border:none}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive */
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .games{grid-template-columns:1fr}
+}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:30}
+.modal.open{display:flex}
+.modal .panel{width:min(720px,95%);background:linear-gradient(180deg,#07101a,#081827);padding:18px;border-radius:12px}
+
+/* small utilities */
+.flex{display:flex;align-items:center}
+.space{height:12px}
+.muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <h1>Sai Anja Tinkano</h1>
+          <p class="lead">Gamer • Penggemar strategi & hiburan digital</p>
+        </div>
+      </div>
+      <div class="flex" style="gap:10px">
+        <button class="btn" id="downloadBtn">Download HTML</button>
+        <button class="btn ghost" id="themeToggle">Toggle Theme</button>
+      </div>
+    </header><main class="hero">
+  <section class="card about">
+    <h2>Tentang Saya</h2>
+    <p>Halo! Saya <strong>Sai Anja Tinkano</strong>. Hobi utama saya adalah bermain game. Lewat bermain game saya melatih strategi, reaksi cepat, dan kerjasama tim. Saya menikmati game bergenre strategi, petualangan, dan kompetitif.</p>
+
+    <div class="space"></div>
+    <div class="tags">
+      <div class="tag">Hobi: Bermain game</div>
+      <div class="tag">Genre: Strategi</div>
+      <div class="tag">Platform: PC / Mobile</div>
+      <div class="tag">Kolaborasi & Tim</div>
+    </div>
+
+    <div class="space"></div>
+    <div class="stats">
+      <div class="stat"><b>500+</b><span class="muted">Jam Main</span></div>
+      <div class="stat"><b>Top 10%</b><span class="muted">Peringkat Kompetitif</span></div>
+      <div class="stat"><b>5+</b><span class="muted">Turnamen diikuti</span></div>
+    </div>
+
+    <div class="space"></div>
+    <h3>Proyek / Highlight</h3>
+    <div class="games" id="gamesGrid">
+      <div class="game" data-title="Aether Tactics" data-desc="Strategi turn-based, fokus pada penyusunan tim dan resources.">
+        <div class="title">Aether Tactics</div>
+        <div class="muted">Mode: Single + Co-op</div>
+        <div class="badge">Favorite</div>
+      </div>
+      <div class="game" data-title="Night Runner" data-desc="Platformer cepat dengan leaderboard kompetitif.">
+        <div class="title">Night Runner</div>
+        <div class="muted">Mode: Speedrun</div>
+        <div class="badge">Speedrun</div>
+      </div>
+      <div class="game" data-title="Guild Wars: Reborn" data-desc="MMO strategi kecil - aktif di guild dan event komunitas.">
+        <div class="title">Guild Wars: Reborn</div>
+        <div class="muted">Mode: MMO / Guild</div>
+        <div class="badge">Team Player</div>
+      </div>
+      <div class="game" data-title="Quest of Echoes" data-desc="RPG petualangan dengan puzzle lingkungan.">
+        <div class="title">Quest of Echoes</div>
+        <div class="muted">Mode: Solo Adventure</div>
+        <div class="badge">Creative</div>
+      </div>
+    </div>
+
+    <div class="space"></div>
+    <h3>Skill yang Dikuasai</h3>
+    <ul>
+      <li>Strategi & perencanaan</li>
+      <li>Kerja tim dan komunikasi</li>
+      <li>Analisis permainan dan adaptasi cepat</li>
+    </ul>
+  </section>
+
+  <aside class="card">
+    <h3>Hubungi Saya</h3>
+    <p class="muted">Isi kontak di bawah atau klik tombol untuk membuka email.</p>
+    <div style="height:8px"></div>
+    <div class="contact-row">
+      <input id="emailInput" placeholder="email@example.com" style="flex:1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit"> 
+    </div>
+    <div style="height:12px"></div>
+    <button class="btn" id="emailBtn">Kirim Email</button>
+
+    <div style="height:18px"></div>
+    <h4>Media Sosial</h4>
+    <p class="muted">Tambahkan username atau link di sini agar orang bisa menemukanmu.</p>
+    <div style="height:10px"></div>
+    <div class="flex" style="gap:8px">
+      <button class="btn ghost" id="instaBtn">Instagram</button>
+      <button class="btn ghost" id="ytBtn">YouTube</button>
+    </div>
+
+    <div style="height:18px"></div>
+    <h4>Skill Rapid</h4>
+    <div class="muted">Fokus utama saat bermain</div>
+    <ul>
+      <li>Kecepatan reaksi</li>
+      <li>Pemikiran strategis</li>
+      <li>Kerjasama tim</li>
+    </ul>
+
+    <div style="height:18px"></div>
+    <div style="text-align:center">
+      <button class="btn" id="openProfile">Lihat Detail Game</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="muted">© " + new Date().getFullYear() + " Sai Anja Tinkano — Dibuat dengan ❤️</footer>
+
+  </div>  <!-- modal -->  <div class="modal" id="modal">
+    <div class="panel">
+      <h3 id="modalTitle">Judul Game</h3>
+      <p id="modalDesc">Deskripsi game akan muncul di sini.</p>
+      <div style="height:12px"></div>
+      <div style="text-align:right">
+        <button class="btn ghost" id="closeModal">Tutup</button>
+      </div>
+    </div>
+  </div>  <script>
+    // Small helpers
+    const downloadBtn = document.getElementById('downloadBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const emailBtn = document.getElementById('emailBtn');
+    const emailInput = document.getElementById('emailInput');
+    const gamesGrid = document.getElementById('gamesGrid');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModal = document.getElementById('closeModal');
+    const openProfile = document.getElementById('openProfile');
+
+    // Download current HTML
+    downloadBtn.addEventListener('click', ()=>{
+      const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'portfolio_sai_anja_tinkano.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Theme toggle (simple inversion)
+    themeToggle.addEventListener('click', ()=>{
+      document.body.classList.toggle('light');
+      if(document.body.classList.contains('light')){
+        document.documentElement.style.setProperty('--bg','#f7fbff');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--accent','#7c3aed');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.03)');
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#9aa4b2');
+        document.documentElement.style.setProperty('--accent','#7c3aed');
+        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.04)');
+      }
+    });
+
+    // Email button
+    emailBtn.addEventListener('click', ()=>{
+      const email = emailInput.value.trim() || 'email@example.com';
+      const subject = encodeURIComponent('Hallo dari portfolio Sai Anja Tinkano');
+      const body = encodeURIComponent('Hai Sai,\n\nSaya tertarik untuk menghubungi Anda terkait...');
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+
+    // Games click to open modal
+    gamesGrid.addEventListener('click',(e)=>{
+      let el = e.target;
+      while(el && !el.classList.contains('game')) el = el.parentElement;
+      if(!el) return;
+      modalTitle.textContent = el.dataset.title;
+      modalDesc.textContent = el.dataset.desc;
+      modal.classList.add('open');
+    });
+    closeModal.addEventListener('click', ()=>modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('open'); });
+
+    // Open profile quick action (shows first game's details)
+    openProfile.addEventListener('click', ()=>{
+      const first = gamesGrid.querySelector('.game');
+      if(first){ modalTitle.textContent = first.dataset.title; modalDesc.textContent = first.dataset.desc; modal.classList.add('open'); }
+    });
+
+    // Small runtime: set footer year (for older browsers in case innerHTML built earlier)
+    (function setYear(){
+      const footer = document.querySelector('footer');
+      if(footer) footer.textContent = `© ${new Date().getFullYear()} Sai Anja Tinkano — Dibuat dengan ❤️`;
+    })();
+  </script></body>
+</html>
